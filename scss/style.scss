@@ -1,0 +1,617 @@
+
+// 1. Variables
+$primary-color: #8b5cf6;
+$background-color: #0b1120;
+$text-color: #ffffff;
+$secondary-color: #a5b4c8;
+
+
+// 2. Mixin
+@mixin transition {
+    transition: all 0.3s ease;
+}
+
+
+// 3. General Styling
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: $background-color;
+    color: $text-color;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+
+// 4. Navigation Bar
+.navbar {
+    background-color: #101a2e;
+    padding: 18px 0;
+
+    .navbar-brand {
+        font-size: 28px;
+        font-weight: bold;
+        color: $text-color;
+
+        span {
+            color: $primary-color;
+        }
+    }
+
+    .nav-link {
+        color: $secondary-color;
+        margin-left: 15px;
+        @include transition;
+
+        &:hover {
+            color: $primary-color;
+        }
+    }
+}
+
+
+// 5. Home Section
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 0 60px;
+
+    .welcome-text {
+        color: $primary-color;
+        letter-spacing: 3px;
+        font-size: 13px;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    h1 {
+        font-size: clamp(35px, 5vw, 58px);
+        font-weight: 700;
+        margin-bottom: 15px;
+
+        span {
+            color: $primary-color;
+        }
+    }
+
+    h2 {
+        font-size: 25px;
+        color: $secondary-color;
+        margin-bottom: 20px;
+    }
+
+    .intro-text {
+        color: $secondary-color;
+        line-height: 1.8;
+        max-width: 550px;
+        font-size: 16px;
+    }
+}
+
+
+// 6. Buttons
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+
+    .btn {
+        padding: 12px 25px;
+        border-radius: 8px;
+        @include transition;
+    }
+
+    .btn-primary {
+        background-color: $primary-color;
+        border-color: $primary-color;
+
+        &:hover {
+            background-color: #7040d8;
+            transform: translateY(-3px);
+        }
+    }
+
+    .btn-outline-light:hover {
+        color: $background-color;
+        transform: translateY(-3px);
+    }
+}
+
+
+// 7. Social Icons
+.social-links {
+    display: flex;
+    gap: 20px;
+
+    a {
+        color: $text-color;
+        font-size: 25px;
+        @include transition;
+
+        &:hover {
+            color: $primary-color;
+            transform: translateY(-4px);
+        }
+    }
+}
+
+
+// 8. Profile Picture
+.profile-wrapper {
+    display: inline-block;
+    padding: 10px;
+    border: 3px solid $primary-color;
+    border-radius: 50%;
+    box-shadow: 0 0 35px rgba(139, 92, 246, 0.25);
+
+    .profile-img {
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+}
+
+
+// 9. Responsive Design
+@media (max-width: 991px) {
+    .navbar .nav-link {
+        margin-left: 0;
+        padding: 10px 0;
+    }
+
+    .hero-section {
+        text-align: center;
+
+        .intro-text {
+            margin: auto;
+        }
+
+        .hero-buttons,
+        .social-links {
+            justify-content: center;
+        }
+
+        .profile-wrapper {
+            margin-top: 45px;
+        }
+    }
+}
+
+@media (max-width: 576px) {
+    .profile-img {
+        width: 230px !important;
+        height: 230px !important;
+    }
+
+    .hero-section {
+        padding-top: 110px;
+    }
+}
+
+// TECHNICAL SKILLS SECTION
+
+.skills-section {
+    padding: 100px 0;
+    background-color: $background-color;
+
+    .section-heading {
+        p:first-child {
+            color: $primary-color;
+            letter-spacing: 3px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        h2 {
+            font-size: 38px;
+            font-weight: bold;
+
+            span {
+                color: $primary-color;
+            }
+        }
+
+        .section-description {
+            color: $secondary-color;
+            letter-spacing: normal;
+            font-weight: normal;
+        }
+    }
+
+    .skill-card {
+        background-color: #17243b;
+        padding: 30px;
+        border-radius: 15px;
+        border: 1px solid #293957;
+        height: 100%;
+        @include transition;
+
+        &:hover {
+            transform: translateY(-8px);
+            border-color: $primary-color;
+        }
+
+        .skill-icon {
+            font-size: 35px;
+            color: $primary-color;
+        }
+
+        h4 {
+            font-size: 19px;
+            margin: 18px 0 25px;
+        }
+    }
+
+    .skill-item {
+        margin-bottom: 22px;
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            color: $secondary-color;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .progress {
+            height: 8px;
+            background-color: #293957;
+            border-radius: 10px;
+
+            .progress-bar {
+                background-color: $primary-color;
+                border-radius: 10px;
+            }
+        }
+    }
+}
+
+// EDUCATION SECTION
+
+.education-section {
+    padding: 100px 0;
+    background-color: #101a2e;
+
+    .section-heading {
+        p {
+            color: $primary-color;
+            letter-spacing: 3px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        h2 {
+            font-size: 38px;
+            font-weight: bold;
+
+            span {
+                color: $primary-color;
+            }
+        }
+    }
+
+    .education-timeline {
+        max-width: 850px;
+        margin: auto;
+        position: relative;
+
+        &::before {
+            content: "";
+            position: absolute;
+            left: 25px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: $primary-color;
+        }
+    }
+
+    .education-card {
+        display: flex;
+        gap: 25px;
+        position: relative;
+        margin-bottom: 35px;
+        padding-left: 0;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        .education-icon {
+            min-width: 52px;
+            height: 52px;
+            background-color: $primary-color;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+
+            i {
+                font-size: 23px;
+                color: white;
+            }
+        }
+
+        .education-content {
+            background-color: #17243b;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #293957;
+            flex: 1;
+            @include transition;
+
+            &:hover {
+                transform: translateX(6px);
+                border-color: $primary-color;
+            }
+
+            .education-year {
+                color: $primary-color;
+                font-size: 14px;
+                font-weight: bold;
+            }
+
+            h3 {
+                font-size: 21px;
+                margin: 12px 0 5px;
+            }
+
+            h5 {
+                color: $secondary-color;
+                font-size: 15px;
+            }
+
+            p {
+                color: $secondary-color;
+                line-height: 1.7;
+                margin-top: 12px;
+            }
+
+            .education-result {
+                color: $primary-color;
+                font-weight: bold;
+                font-size: 14px;
+            }
+        }
+    }
+}
+
+@media (max-width: 576px) {
+    .education-card {
+        gap: 12px !important;
+
+        .education-content {
+            padding: 18px !important;
+        }
+    }
+}
+
+// Projects Section
+.projects-section {
+    padding: 80px 0;
+    background: #111827;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    color: $text-color;
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: $secondary-color;
+    margin-bottom: 45px;
+}
+
+.project-card {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 15px;
+    height: 100%;
+    transition: 0.3s;
+
+    &:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 25px rgba(139, 92, 246, 0.2);
+    }
+
+    h4 {
+        color: $text-color;
+        font-size: 19px;
+        margin: 18px 0 12px;
+    }
+
+    
+.projects-section {
+    padding: 80px 0;
+    background: #111827;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    color: $text-color;
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: $secondary-color;
+    margin-bottom: 45px;
+}
+
+.project-card {
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 15px;
+    height: 100%;
+    transition: 0.3s;
+
+    &:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 25px rgba(139, 92, 246, 0.2);
+    }
+
+    h4 {
+        color: $text-color;
+        font-size: 20px;
+        margin: 18px 0 12px;
+    }
+
+    p {
+        color: $secondary-color;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    span {
+        display: inline-block;
+        background: rgba(139, 92, 246, 0.2);
+        color: #c4b5fd;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        margin: 4px 3px 0 0;
+    }
+}
+
+.project-icon {
+    font-size: 38px;
+    color: $primary-color;
+}
+
+.experience-section {
+    padding: 80px 0;
+    background: $background-color;
+}
+
+.experience-card {
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 15px;
+    height: 100%;
+    transition: 0.3s;
+
+    &:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 8px 25px rgba(139, 92, 246, 0.2);
+    }
+
+    h4 {
+        color: $text-color;
+        font-size: 19px;
+        margin: 18px 0 12px;
+    }
+
+    p {
+        color: $secondary-color;
+        line-height: 1.7;
+        font-size: 14px;
+    }
+}
+
+.experience-icon {
+    font-size: 36px;
+    color: $primary-color;
+}
+
+.resume-section {
+    padding: 80px 0;
+    background: #111827;
+}
+
+.resume-description {
+    color: $secondary-color;
+    margin: 20px auto 30px;
+    max-width: 600px;
+    line-height: 1.8;
+}
+
+.resume-btn {
+    background: $primary-color;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 8px;
+    transition: 0.3s;
+
+    &:hover {
+        background: #7c3aed;
+        color: white;
+        transform: translateY(-3px);
+    }
+}
+
+
+.contact-section {
+    padding: 80px 0;
+    background: $background-color;
+}
+
+.contact-info {
+    h3 {
+        color: $text-color;
+        margin-bottom: 20px;
+    }
+
+    p {
+        color: $secondary-color;
+        line-height: 1.8;
+    }
+}
+
+.contact-item {
+    color: $secondary-color;
+    margin-top: 25px;
+
+    i {
+        color: $primary-color;
+        font-size: 22px;
+        margin-right: 12px;
+    }
+}
+
+.contact-form {
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 15px;
+
+    .form-control {
+        background: #0f172a;
+        border: 1px solid #334155;
+        color: white;
+        padding: 12px;
+
+        &::placeholder {
+            color: #94a3b8;
+        }
+
+        &:focus {
+            border-color: $primary-color;
+            box-shadow: none;
+        }
+    }
+}
+
+.contact-btn {
+    background: $primary-color;
+    color: white;
+    padding: 12px 25px;
+
+    &:hover {
+        background: #7c3aed;
+        color: white;
+    }
+}
